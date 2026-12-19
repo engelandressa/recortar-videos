@@ -73,6 +73,3 @@ python -m unittest -v test_recortar_video
 | `build_exe.bat` | Instala dependências de build e gera o executável Windows. |
 | `recortes/` | Pasta padrão para os vídeos exportados. |
 
-## Licença
-
-Este repositório não declara uma licença de uso. Defina uma licença antes de permitir formalmente o uso, a modificação ou a redistribuição do projeto.
