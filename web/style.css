@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; padding: 24px 16px; display: grid; gap: 24px;
+  grid-template-columns: minmax(0, 460px); justify-content: center; align-content: center;
+  font-family: "JetBrains Mono", monospace; color: #4a4a4a;
+  background:
+    radial-gradient(circle at 50% 0%, #a3dcea 0%, transparent 35%),
+    radial-gradient(circle at 90% 8%, #d0ebdc 0%, transparent 35%),
+    radial-gradient(circle at 25% 48%, #fbd4e4 0%, transparent 45%),
+    radial-gradient(circle at 90% 42%, #b4b9e0 0%, transparent 45%),
+    radial-gradient(circle at 8% 95%, #c9e9da 0%, transparent 40%),
+    #d8e2f3;
+}
+main { background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.8);
+  backdrop-filter: blur(12px); border-radius: 20px; padding: 28px; box-shadow: 0 16px 40px rgba(70,50,120,.12); }
+h1 { margin: 0 0 4px; font-size: 1.4rem; text-align: center; }
+.sub { margin: 0 0 20px; font-size: .8rem; text-align: center; color: #555; }
+label { display: block; margin: 14px 0 6px; font-weight: 600; font-size: .85rem; }
+input:not([type=checkbox]) { width: 100%; padding: 11px; font: inherit; font-size: .85rem;
+  border: 1px solid #fff; border-radius: 10px; background: rgba(255,255,255,.75); }
+.times { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.button { width: 100%; margin-top: 16px; padding: 12px; border: 0; border-radius: 999px;
+  background: #5a5a5a; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.button:disabled { opacity: .5; cursor: default; }
+.secondary { background: rgba(255,255,255,.8); color: #4a4a4a; }
+:focus-visible { outline: 3px solid #8f86c9; outline-offset: 2px; }
+ul { list-style: none; margin: 16px 0 0; padding: 0; }
+li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 8px;
+  padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.65); font-size: .78rem; overflow-wrap: anywhere; }
+li button { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; }
+a { color: #4a4a4a; font-weight: 600; }
+.check { font-weight: 400; }
+#status { margin: 14px 0 0; font-size: .82rem; text-align: center; }
+footer { text-align: center; font-size: .85rem; }
+footer p { margin: 0 0 8px; }
+footer a { margin: 0 8px; text-decoration: none; }
+[hidden] { display: none; }

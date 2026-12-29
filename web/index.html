@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Trimmer</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/jpeg" href="favicon.jpg">
+</head>
+<body>
+  <main>
+    <h1>Video Trimmer</h1>
+    <p class="sub">Your video stays on your computer. Nothing is uploaded.</p>
+
+    <label for="file">Video file</label>
+    <input id="file" type="file" accept="video/*,.mkv,.avi,.m4v">
+
+    <form id="form">
+      <div class="times">
+        <div><label for="start">Start</label><input id="start" value="00:00:00" required></div>
+        <div><label for="end">End</label><input id="end" value="00:00:00" required></div>
+      </div>
+      <label for="name">File name (optional)</label>
+      <input id="name" maxlength="180">
+      <button class="button">Add clip</button>
+    </form>
+
+    <ul id="list"></ul>
+    <label class="check"><input type="checkbox" id="precise"> Precise cut (much slower)</label>
+    <button class="button" id="export">Export clips</button>
+    <button class="button secondary" id="cancel" hidden>Cancel</button>
+    <p id="status" role="status"></p>
+  </main>
+
+  <footer>
+    <p>Developed by Andressa Engel</p>
+    <a href="https://www.linkedin.com/in/andressa-engel/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/engelandressa" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://andressaengel.com/" target="_blank" rel="noopener">Website</a>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

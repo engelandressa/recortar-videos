@@ -12,6 +12,14 @@ Aplicação de desktop para Windows destinada à seleção e exportação de tre
 - Acompanhamento de progresso e cancelamento do processamento.
 - Preservação do vídeo original e prevenção de sobrescrita de arquivos existentes.
 
+## Versão web
+
+A pasta `web/` contém uma versão que roda no navegador com ffmpeg.wasm. O vídeo não é enviado para nenhum servidor.
+
+Para testar: `python -m http.server 8000 -d web` e acesse http://localhost:8000.
+
+Para publicar na Vercel, importe o repositório e defina **Root Directory** como `web`.
+
 ## Requisitos
 
 - Windows 10 ou posterior.
