@@ -1,83 +1,112 @@
-# Recortador de Vídeos
+# Video Trimmer
 
-Aplicação de desktop para Windows destinada à seleção e exportação de trechos de vídeo. O projeto oferece uma interface gráfica para organizar vários intervalos em uma fila e salvá-los como arquivos MP4 independentes. O arquivo original não é modificado.
+Select sections of a video and export them as separate MP4 files. The project has a **web version** that runs in the browser and a **desktop app** for Windows. The original file is never modified.
 
-## Funcionalidades
+**Live demo:** _paste your Vercel link here_
 
-- Seleção de vídeos MP4, MKV, MOV, AVI, WebM e M4V.
-- Definição de início e fim nos formatos `HH:MM` e `HH:MM:SS`.
-- Organização de vários recortes por fila, com nome de arquivo opcional.
-- Reinício dos campos de horário para `00:00:00` após cada inclusão.
-- Continuação de exportações sem repetir recortes já concluídos.
-- Acompanhamento de progresso e cancelamento do processamento.
-- Preservação do vídeo original e prevenção de sobrescrita de arquivos existentes.
+## Features
 
-## Versão web
+- Supports MP4, MKV, MOV, AVI, WebM and M4V videos.
+- Start and end times in `HH:MM` or `HH:MM:SS` format.
+- Queue several clips, each with an optional file name.
+- Time fields reset to `00:00:00` after each clip is added.
+- Export again without reprocessing completed clips.
+- Progress tracking and cancellation.
 
-A pasta `web/` contém uma versão que roda no navegador com ffmpeg.wasm. O vídeo não é enviado para nenhum servidor.
+## Web version
 
-Para testar: `python -m http.server 8000 -d web` e acesse http://localhost:8000.
+Built with HTML, CSS, JavaScript and [ffmpeg.wasm](https://ffmpegwasm.netlify.app/). Videos are processed on your own computer and are not uploaded to any server.
 
-Para publicar na Vercel, importe o repositório e defina **Root Directory** como `web`.
+### Run locally
 
-## Requisitos
+```bash
+python -m http.server 8000 -d web
+```
 
-- Windows 10 ou posterior.
-- Python 3.10 ou posterior para executar a partir do código-fonte ou gerar o executável.
+Then open http://localhost:8000. An internet connection is needed to download FFmpeg (about 30 MB).
 
-O pacote `imageio-ffmpeg` fornece o FFmpeg necessário. Não é preciso instalar o FFmpeg separadamente.
+### Usage
 
-## Executar pelo código-fonte
+1. Choose a video file.
+2. Enter the start and end times and, optionally, a file name.
+3. Click **Add clip**. Repeat for each section.
+4. Click **Export clips**.
+5. Click **Download** next to each clip.
 
-Abra o PowerShell na pasta do projeto e execute:
+### Deploy to Vercel
+
+Import the repository and set **Root Directory** to `web` before deploying.
+
+### Limitations
+
+- The default cut is fast because it does not re-encode, so clips may start or end slightly off the requested time.
+- **Precise cut** re-encodes the video. It is accurate but much slower.
+- Very large videos or long clips may exceed the browser's memory. Use the desktop app for those.
+
+## Desktop app
+
+The desktop interface is in Portuguese.
+
+### Requirements
+
+- Windows 10 or later.
+- Python 3.10 or later to run from source or build the executable.
+
+The `imageio-ffmpeg` package provides FFmpeg, so no separate installation is needed.
+
+### Run from source
 
 ```powershell
 python -m pip install -r requirements.txt
 python recortar_video.py
 ```
 
-## Gerar o executável para Windows
+### Build the Windows executable
 
-Dê duplo clique em `build_exe.bat` ou execute-o pelo PowerShell:
+Double-click `build_exe.bat` or run it from PowerShell:
 
 ```powershell
 .\build_exe.bat
 ```
 
-O script instala o PyInstaller e as dependências do aplicativo e gera `dist/RecortadorDeVideos.exe`. O executável pode ser iniciado com duplo clique e não exige uma instalação separada do Python na máquina de destino. Para disponibilizá-lo no GitHub, publique o arquivo como ativo de uma versão (Release); os diretórios de build e distribuição são ignorados pelo Git.
+The script installs PyInstaller and the dependencies, then creates `dist/RecortadorDeVideos.exe`, which runs without a separate Python installation. To share it on GitHub, attach it to a Release; the build and distribution folders are ignored by Git.
 
-## Utilização
+### Usage
 
-1. Selecione o vídeo original e a pasta de destino. A pasta `recortes`, ao lado do aplicativo, é usada inicialmente.
-2. Informe os horários de início e fim do primeiro intervalo e, se desejar, o nome do arquivo.
-3. Selecione **Adicionar trecho**. Os horários são zerados para que o próximo intervalo seja informado manualmente; o campo de nome também é limpo.
-4. Repita a operação para cada intervalo. Ajuste os dois horários a cada inclusão.
-5. Selecione **Exportar trechos**. Recortes concluídos em uma exportação anterior não são processados novamente.
-6. Use **Abrir pasta** para acessar os arquivos gerados.
+1. Select the source video and the destination folder. The `recortes` folder next to the app is used by default.
+2. Enter the start and end times of the first section and, optionally, a file name.
+3. Click **Adicionar trecho** (Add clip).
+4. Repeat for each section.
+5. Click **Exportar trechos** (Export clips).
+6. Click **Abrir pasta** (Open folder) to see the files.
 
-Horários são aceitos como `HH:MM` ou `HH:MM:SS`. Por exemplo, o intervalo de `01:10:00` a `01:25:00` tem duração de 15 minutos. Os limites são validados antes do processamento e não podem ultrapassar a duração do vídeo.
+For example, `01:10:00` to `01:25:00` is a 15-minute clip. Times are validated before processing and cannot exceed the video's length.
 
-## Processamento e limitações
+### Processing and limitations
 
-Os intervalos são reencodificados em H.264 com áudio AAC para oferecer cortes precisos e ampla compatibilidade. A reencodificação pode levar alguns minutos e causar pequena perda de qualidade. Vídeos sem áudio são aceitos. São exportados somente o primeiro fluxo de vídeo e a primeira faixa de áudio; legendas e faixas adicionais não são copiadas.
+Clips are re-encoded to H.264 with AAC audio for precise cuts and broad compatibility. This can take a few minutes and cause a slight loss of quality. Videos without audio are accepted. Only the first video stream and first audio track are exported; subtitles and additional tracks are not copied.
 
-Arquivos de saída existentes não são sobrescritos: um sufixo numérico é acrescentado ao novo arquivo. Ao cancelar, os recortes concluídos são preservados e o arquivo parcial é removido. Recomenda-se verificar o espaço livre antes de processar vídeos longos.
+Existing files are not overwritten: a numeric suffix is added to the new file. When you cancel, completed clips are kept and the partial file is removed. Check your free disk space before processing long videos.
 
-## Testes
+## Tests
 
-Execute a suíte automatizada com:
+Tests cover the desktop app:
 
 ```powershell
 python -m unittest -v test_recortar_video
 ```
 
-## Estrutura do projeto
+## Project structure
 
-| Arquivo ou diretório | Descrição |
+| File or folder | Description |
 | --- | --- |
-| `recortar_video.py` | Interface gráfica e lógica de recorte e exportação. |
-| `test_recortar_video.py` | Testes automatizados. |
-| `requirements.txt` | Dependências de execução. |
-| `build_exe.bat` | Instala dependências de build e gera o executável Windows. |
-| `recortes/` | Pasta padrão para os vídeos exportados. |
+| `web/` | Web version. |
+| `recortar_video.py` | Desktop interface and trimming logic. |
+| `test_recortar_video.py` | Automated tests. |
+| `requirements.txt` | Desktop dependencies. |
+| `build_exe.bat` | Builds the Windows executable. |
+| `recortes/` | Default output folder for the desktop app. |
 
+## Author
+
+Developed by Andressa Engel: [LinkedIn](https://www.linkedin.com/in/andressa-engel/) · [GitHub](https://github.com/engelandressa) · [Website](https://andressaengel.com/)
