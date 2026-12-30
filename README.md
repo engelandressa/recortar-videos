@@ -2,7 +2,11 @@
 
 Select sections of a video and export them as separate MP4 files. The project has a **web version** that runs in the browser and a **desktop app** for Windows. The original file is never modified.
 
-**Live demo:** _paste your Vercel link here_
+<p>
+  <img src="docs/preview.png" alt="App preview" height="300">
+</p>
+
+**Live demo:** https://video-trimmer-self.vercel.app/
 
 ## Features
 
